@@ -1,45 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="or">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fff6f7">
-  <title>Cherry Study • Odisha Class 10</title>
+  <title>Cherry Study • ଓଡ଼ିଶା ଦଶମ ଶ୍ରେଣୀ</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="content.js"></script>
+  <script defer src="odia.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <aside class="sidebar" id="site-menu">
     <a class="brand" href="#home"><span>✿</span> Cherry Study</a>
-    <nav aria-label="Main menu">
-      <a href="#home">◫ <span>Dashboard</span></a>
-      <a href="#library">▤ <span>Subjects</span></a>
-      <a href="#daily">✧ <span>Daily quiz</span></a>
-      <a href="#saved">♡ <span>Saved chapters</span></a>
-      <a href="#pet">♧ <span>Pet shop</span></a>
-      <a href="#settings">⚙ <span>Profile & settings</span></a>
+    <nav aria-label="ମୁଖ୍ୟ ମେନୁ">
+      <a href="#home">◫ <span>ମୁଖପୃଷ୍ଠା</span></a>
+      <a href="#library">▤ <span>ବିଷୟଗୁଡ଼ିକ</span></a>
+      <a href="#daily">✧ <span>ଦୈନିକ ପ୍ରଶ୍ନୋତ୍ତର</span></a>
+      <a href="#saved">♡ <span>ସଞ୍ଚିତ ଅଧ୍ୟାୟ</span></a>
+      <a href="#pet">♧ <span>ମୋମୋର ଦୋକାନ</span></a>
+      <a href="#settings">⚙ <span>ପରିଚୟ ଓ ସେଟିଂ</span></a>
     </nav>
-    <small>BSE Odisha · Class 10</small>
+    <small>ମାଧ୍ୟମିକ ଶିକ୍ଷା ପରିଷଦ · ଦଶମ ଶ୍ରେଣୀ</small>
   </aside>
   <main>
     <header class="topbar">
-      <button id="menu-toggle" aria-controls="site-menu" aria-expanded="false">☰ Menu</button>
-      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a subject or chapter" aria-label="Find a subject or chapter"></label>
-      <a class="wallet" href="#pet"><span>✦</span> <strong id="coins">0</strong> coins</a>
+      <button id="menu-toggle" aria-controls="site-menu" aria-expanded="false">☰ ମେନୁ</button>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="ବିଷୟ ବା ଅଧ୍ୟାୟ ଖୋଜନ୍ତୁ" aria-label="ବିଷୟ ବା ଅଧ୍ୟାୟ ଖୋଜନ୍ତୁ"></label>
+      <a class="wallet" href="#pet"><span>✦</span> <strong id="coins">0</strong> ମୁଦ୍ରା</a>
     </header>
     <div id="search-results" hidden></div>
     <div id="view" aria-live="polite"></div>
   </main>
-  <section id="companion" aria-label="Capybara companion">
-    <button class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat">Ask Momo</button>
+  <section id="companion" aria-label="କ୍ୟାପିବାରା ସାଥୀ">
+    <button class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat">ମୋମୋକୁ ପଚାରନ୍ତୁ</button>
     <button class="gift" id="gift" hidden></button>
-    <a href="#pet" aria-label="Visit Momo’s pet shop" class="capy"><span class="ear"></span><span class="body"></span><span class="head"><i></i></span><span class="outfit" id="outfit"></span></a>
+    <a href="#pet" aria-label="ମୋମୋର ଦୋକାନ ଖୋଲନ୍ତୁ" class="capy"><img src="capybara.png" alt="" width="148" height="112"><span class="outfit" id="outfit"></span></a>
   </section>
-  <section class="chat" id="chat" aria-label="Study help" hidden>
-    <div class="chat-head"><strong>Momo’s study help</strong><button id="close-chat" aria-label="Close chat">×</button></div>
+  <section class="chat" id="chat" aria-label="ପଢ଼ାରେ ସାହାଯ୍ୟ" hidden>
+    <div class="chat-head"><strong>ମୋମୋର ପଢ଼ା ସହାୟତା</strong><button id="close-chat" aria-label="କଥାବାର୍ତ୍ତା ବନ୍ଦ କରନ୍ତୁ">×</button></div>
     <div id="chat-log" aria-live="polite"></div>
-    <form id="chat-form"><input name="message" required placeholder="Ask about a chapter…" aria-label="Message to Momo"><button class="primary">Ask</button></form>
+    <form id="chat-form"><input name="message" required placeholder="ଏକ ଅଧ୍ୟାୟ ବିଷୟରେ ପଚାରନ୍ତୁ…" aria-label="ମୋମୋକୁ ବାର୍ତ୍ତା"><button class="primary">ପଚାରନ୍ତୁ</button></form>
   </section>
   <div id="toast" role="status" hidden></div>
 </body>

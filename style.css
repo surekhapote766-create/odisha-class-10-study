@@ -3,7 +3,7 @@
 :root{--ink:#35151f;--muted:#774a57;--cherry:#ab2348;--paper:#fffafb;--pink:#fce8ed;--line:#f1d7de;--white:#fff;--shadow:0 12px 36px #84214212;--heading:"Bricolage Grotesque",Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans","Noto Sans Oriya",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "DM Sans","Noto Sans Oriya",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button,a,input{outline-offset:4px}
@@ -51,6 +51,11 @@ main{margin-left:224px;padding:24px clamp(18px,4vw,65px) 150px;max-width:1600px}
 .tabs{margin:16px 0}
 .tabs a[aria-current=page]{background:var(--cherry);color:#fff}
 .panel p+p,.panel h3+p,.panel p+.actions,.panel .actions+p{margin-top:12px}
+.study-notes{padding:clamp(20px,4vw,48px)}
+.study-notes section{max-width:78ch;margin-top:24px}
+.study-notes section+section{padding-top:18px;border-top:1px solid var(--line)}
+.study-notes h3{color:var(--cherry)}
+.study-notes p{line-height:1.9}
 .crumb{display:inline-block;margin:14px 0 0;color:var(--cherry);font-weight:700}
 details{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
 summary{cursor:pointer;color:var(--cherry);font-weight:700}
@@ -63,17 +68,12 @@ summary{cursor:pointer;color:var(--cherry);font-weight:700}
 input{min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px}
 #search-results{padding:14px;border-radius:16px;border:1px solid var(--line);margin-bottom:18px;background:#fff}
 #companion{position:fixed;right:24px;bottom:18px;display:grid;justify-items:center;z-index:4}
-.capy{display:block;width:115px;height:72px;position:relative;filter:drop-shadow(0 7px 4px #6d263633)}
-.capy .body,.capy .head,.capy .ear{position:absolute;background:#bc845d;border:3px solid #804c38}
-.capy .body{width:81px;height:45px;bottom:3px;left:3px;border-radius:55% 45% 35% 40%}
-.capy .head{width:58px;height:43px;right:4px;bottom:22px;border-radius:62% 45% 49% 40%;background:#d49d71}
-.capy .ear{width:16px;height:19px;border-radius:60%;right:42px;top:0}
-.capy i,.capy i:after{position:absolute;border-radius:50%;background:#462c25;width:5px;height:6px;top:11px;right:26px;content:""}
-.capy i:after{top:7px;right:-22px}
+.capy{display:block;width:148px;height:112px;position:relative;filter:drop-shadow(0 6px 5px #6d263633)}
+.capy img{display:block;width:100%;height:100%;object-fit:contain}
 .outfit,.gift{position:absolute}
-.outfit{top:2px;right:26px;font-size:26px}
+.outfit{top:5px;right:31px;font-size:26px;transform:rotate(9deg)}
 .gift{top:42px;left:-47px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:23px}
-.chat{position:fixed;z-index:5;right:24px;bottom:124px;width:min(360px,calc(100vw - 36px));border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.chat{position:fixed;z-index:5;right:24px;bottom:173px;width:min(360px,calc(100vw - 36px));border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow)}
 .chat-head,.chat form{display:flex;justify-content:space-between;gap:6px;align-items:center}
 .chat-head button{border:0;background:none;font-size:1.5rem}
 .chat form input{flex:1}

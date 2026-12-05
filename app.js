@@ -17,13 +17,15 @@ try {
 let slide = 0;
 let toastTimer;
 const catalog = [
-  {id:'lettuce',name:'Crunchy lettuce',art:'🥬',price:5,food:true},
-  {id:'watermelon',name:'Watermelon slice',art:'🍉',price:10,food:true},
-  {id:'bow',name:'Cherry bow',art:'🎀',price:18},
-  {id:'hat',name:'Sun hat',art:'👒',price:26},
-  {id:'crown',name:'Little crown',art:'👑',price:40}
+  {id:'lettuce',name:'କଞ୍ଚା ଲେଟୁସ୍ ପତ୍ର',art:'🥬',price:5,food:true},
+  {id:'watermelon',name:'ତରଭୁଜ ଖଣ୍ଡ',art:'🍉',price:10,food:true},
+  {id:'bow',name:'ଚେରି ରଙ୍ଗର ଫିତା',art:'🎀',price:18},
+  {id:'hat',name:'ଖରା ଟୋପି',art:'👒',price:26},
+  {id:'crown',name:'ଛୋଟ ମୁକୁଟ',art:'👑',price:40}
 ];
 const colours = {pink:'🌷',red:'🌹',yellow:'🌼',purple:'🪻',white:'🌸'};
+const flowerNames = {pink:'ଗୋଲାପୀ',red:'ଲାଲ୍',yellow:'ହଳଦିଆ',purple:'ବାଇଗଣୀ',white:'ଧଳା'};
+const number = value => String(value).replace(/[0-9]/g, digit => '୦୧୨୩୪୫୬୭୮୯'[digit]);
 
 function toast(message) {
   const target = document.querySelector('#toast');
@@ -36,18 +38,18 @@ function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
-    toast('This browser could not save progress.');
+    toast('ପ୍ରଗତି ସଞ୍ଚୟ ହୋଇପାରିଲା ନାହିଁ।');
   }
   updateCompanion();
 }
 function updateCompanion() {
-  document.querySelector('#coins').textContent = state.coins;
+  document.querySelector('#coins').textContent = number(state.coins);
   document.querySelector('#outfit').textContent = catalog.find(item => item.id === state.outfit)?.art || '';
   const gift = document.querySelector('#gift');
   gift.hidden = !state.gift;
   gift.textContent = colours[state.gift] || '';
-  gift.setAttribute('aria-label', 'Claim ' + state.gift + ' flower');
-  document.querySelector('#chat-launch').textContent = state.pending ? 'Resume quiz?' : 'Ask Momo';
+  gift.setAttribute('aria-label', state.gift ? flowerNames[state.gift] + ' ଫୁଲ ନିଅନ୍ତୁ' : 'ଫୁଲ ନିଅନ୍ତୁ');
+  document.querySelector('#chat-launch').textContent = state.pending ? 'ପ୍ରଶ୍ନୋତ୍ତର ଜାରି ରଖିବେ?' : 'ମୋମୋକୁ ପଚାରନ୍ତୁ';
 }
 function checkGift() {
   if (state.gift || Date.now() < state.nextGift) return;
@@ -60,41 +62,46 @@ function hero(title, label, subtitle, art) {
 }
 const href = (chapter, tab='notes') => '#chapter/'+chapter.id+'/'+tab;
 const action = (label, url, style='chip') => `<a class="${style}" href="${url}">${label}</a>`;
-const book = (subject, page) => `<a class="chip" href="${subject.pdf}${page ? '#page='+page : ''}" target="_blank" rel="noopener">Open textbook PDF</a>`;
+const book = (subject, page) => `<a class="chip" href="${subject.pdf}${page ? '#page='+page : ''}" target="_blank" rel="noopener">ପାଠ୍ୟପୁସ୍ତକ ପିଡିଏଫ୍ ଖୋଲନ୍ତୁ</a>`;
 function chapterRows(items) {
   return `<div class="stack">${items.map(chapter => `<div class="chapter-row">
     <div><strong>${chapter.title}</strong><br><span class="subtle od" lang="or">${chapter.odia}</span></div>
-    <div class="actions">${action('Notes',href(chapter))}${action('Q&A',href(chapter,'qa'))}${action('Cards',href(chapter,'cards'))}${action('Map',href(chapter,'map'))}${action('Quiz',href(chapter,'quiz'))}</div></div>`).join('')}</div>`;
+    <div class="actions">${action('ଟିପ୍ପଣୀ',href(chapter))}${action('ପ୍ରଶ୍ନ ଓ ଉତ୍ତର',href(chapter,'qa'))}${action('ସ୍ମରଣ ପତ୍ର',href(chapter,'cards'))}${action('ସ୍ମୃତି ମାନଚିତ୍ର',href(chapter,'map'))}${action('ପ୍ରଶ୍ନୋତ୍ତର',href(chapter,'quiz'))}</div></div>`).join('')}</div>`;
 }
 function library(home) {
-  const tiles = subjects.map(subject => `<a class="tile" href="#subject/${subject.id}"><i aria-hidden="true">${subject.icon}</i><h3>${subject.title}</h3><span class="subtle od" lang="or">${subject.odia}</span><small>${subject.chapters.length} chapters</small></a>`).join('');
+  const tiles = subjects.map(subject => `<a class="tile" href="#subject/${subject.id}"><i aria-hidden="true">${subject.icon}</i><h3>${subject.title}</h3><span class="subtle od" lang="or">${subject.odia}</span><small>${number(subject.chapters.length)} ଅଧ୍ୟାୟ</small></a>`).join('');
   const recent = byId(state.last);
-  return hero(home ? 'Cherry Study' : 'Subject library','Odisha · Class 10',
-    home ? 'Chapter notes, recall cards and daily practice.' : 'Explore your five prescribed textbooks.', '✿') +
-    (home ? `<section class="section grid"><div class="panel"><h2>Daily quiz</h2><p>Five questions each day. Earn coins for Momo.</p><div class="actions">${action('Start daily quiz','#daily','primary')}</div></div><div class="panel"><h2>${recent?'Continue studying':'Saved chapters'}</h2><p>${recent?.title || 'Bookmark lessons to revisit them here.'}</p><div class="actions">${action(recent?'Open chapter':'Open saved chapters',recent?href(recent):'#saved')}</div></div></section>` : '') +
+  return hero(home ? 'Cherry Study' : 'Subject library','ଓଡ଼ିଶା · ଦଶମ ଶ୍ରେଣୀ',
+    home ? 'ଅଧ୍ୟାୟ ଟିପ୍ପଣୀ, ସ୍ମରଣ ପତ୍ର ଓ ଦୈନିକ ଅଭ୍ୟାସ।' : 'ପାଞ୍ଚଟି ନିର୍ଦ୍ଧାରିତ ପାଠ୍ୟପୁସ୍ତକର ଅଧ୍ୟାୟ ଖୋଲନ୍ତୁ।', '✿') +
+    (home ? `<section class="section grid"><div class="panel"><h2>Daily quiz</h2><p>ପ୍ରତିଦିନ ପାଞ୍ଚଟି ପ୍ରଶ୍ନ। ମୋମୋ ପାଇଁ ମୁଦ୍ରା ଅର୍ଜନ କରନ୍ତୁ।</p><div class="actions">${action('ଦୈନିକ ପ୍ରଶ୍ନୋତ୍ତର ଆରମ୍ଭ କରନ୍ତୁ','#daily','primary')}</div></div><div class="panel"><h2>${recent?'Continue studying':'Saved chapters'}</h2><p>${recent?.odia || 'ଏଠାରେ ପୁଣି ପଢ଼ିବାକୁ ଅଧ୍ୟାୟ ସଞ୍ଚୟ କରନ୍ତୁ।'}</p><div class="actions">${action(recent?'ଅଧ୍ୟାୟ ଖୋଲନ୍ତୁ':'ସଞ୍ଚିତ ଅଧ୍ୟାୟ ଖୋଲନ୍ତୁ',recent?href(recent):'#saved')}</div></div></section>` : '') +
     `<section class="section"><h2>Subjects</h2><div class="grid">${tiles}</div></section>`;
 }
 function subjectView(subject) {
-  return hero(subject.title,'Class 10 textbook',`<span lang="or" class="od">${subject.odia}</span>`,subject.icon) +
+  return hero(subject.title,'ଦଶମ ଶ୍ରେଣୀର ପାଠ୍ୟପୁସ୍ତକ',`<span lang="or" class="od">${subject.odia}</span>`,subject.icon) +
     `<section class="section"><div class="actions">${book(subject)}</div><h2 class="section">Chapters</h2>${chapterRows(subject.chapters)}</section>`;
 }
 function chapterView(chapter, tab) {
   const subject = subjects[chapter.si];
-  const tabs = {notes:'Notes',qa:'Questions & answers',cards:'Slide cards',map:'Memory map',quiz:'Chapter quiz'};
+  const tabs = {notes:'ଟିପ୍ପଣୀ',qa:'ପ୍ରଶ୍ନ ଓ ଉତ୍ତର',cards:'ସ୍ମରଣ ପତ୍ର',map:'ସ୍ମୃତି ମାନଚିତ୍ର',quiz:'ଅଧ୍ୟାୟ ପ୍ରଶ୍ନୋତ୍ତର'};
   const body = {
-    notes: () => `<article class="panel"><h2>Concept notes</h2><p>${chapter.idea}</p><p>${chapter.detail}</p></article>`,
-    qa: () => `<article class="panel"><h2>Worked practice</h2><p>${chapter.question}</p><details><summary>Show worked answer</summary><p>${chapter.answer}</p></details><p class="subtle">Original practice. Use the textbook PDF for the complete printed exercise.</p></article>`,
+    notes: () => `<article class="panel study-notes"><h2>Concept notes</h2>
+      <section><h3>ମୂଳ ଧାରଣା</h3><p>${chapter.idea}</p></section>
+      <section><h3>ବିସ୍ତୃତ ବ୍ୟାଖ୍ୟା</h3><p>${chapter.detail}</p></section>
+      <section><h3>ଉଦାହରଣ</h3><p>${chapter.example}</p></section>
+      <section><h3>ମନେ ରଖନ୍ତୁ</h3><p>${chapter.caution}</p></section>
+    </article>`,
+    qa: () => `<article class="panel"><h2>Worked practice</h2><p>${chapter.question}</p><details><summary>ସମାଧାନ ଦେଖନ୍ତୁ</summary><p>${chapter.answer}</p></details><p class="subtle">ଏହା ଅତିରିକ୍ତ ଅଭ୍ୟାସ ପ୍ରଶ୍ନ। ଛାପା ଅଭ୍ୟାସ ପାଇଁ ପାଠ୍ୟପୁସ୍ତକ ଖୋଲନ୍ତୁ।</p></article>`,
     cards: () => {
-      const cards = [[chapter.title,chapter.idea],['Develop the concept',chapter.detail],[chapter.question,chapter.answer]];
-      return `<article class="panel slides"><div class="eyebrow">Card ${slide+1} of ${cards.length}</div><h2>${cards[slide][0]}</h2><details><summary>Reveal</summary><p>${cards[slide][1]}</p></details><div class="actions" style="justify-content:center"><button class="action" data-slide="-1" ${slide===0?'disabled':''}>Previous</button><button class="action" data-slide="1" ${slide===cards.length-1?'disabled':''}>Next</button></div></article>`;
+      const cards = [[chapter.title,chapter.idea],['ଧାରଣା ବିସ୍ତାର',chapter.detail],['ଉଦାହରଣ',chapter.example],[chapter.question,chapter.answer]];
+      return `<article class="panel slides"><div class="eyebrow">ପତ୍ର ${number(slide+1)} / ${number(cards.length)}</div><h2>${cards[slide][0]}</h2><details><summary>ଉତ୍ତର ଦେଖନ୍ତୁ</summary><p>${cards[slide][1]}</p></details><div class="actions" style="justify-content:center"><button class="action" data-slide="-1" ${slide===0?'disabled':''}>ପୂର୍ବ ପତ୍ର</button><button class="action" data-slide="1" ${slide===cards.length-1?'disabled':''}>ପର ପତ୍ର</button></div></article>`;
     },
-    map: () => `<article class="panel"><h2>Memory map</h2><p>Trace the chapter from left to right.</p><div class="map">${chapter.map.map((node,i) => `<div class="map-node"><strong>${i+1}.</strong> ${node}</div>`).join('')}</div></article>`,
+    map: () => `<article class="panel"><h2>Memory map</h2><p>ବାମରୁ ଡାହାଣକୁ ଧାରଣାଗୁଡ଼ିକର ସମ୍ପର୍କ ଦେଖନ୍ତୁ।</p><div class="map">${chapter.map.map((node,i) => `<div class="map-node"><strong>${number(i+1)}.</strong> ${node}</div>`).join('')}</div></article>`,
     quiz: () => quizView(chapter.id,[chapter])
   };
-  return hero(subject.title,'Class 10 · Chapter '+(chapter.ci+1),chapter.title,subject.icon) +
-    `<a class="crumb" href="#subject/${subject.id}">All ${subject.title} chapters</a><section class="section"><h2>${chapter.title}</h2><p class="subtle od" lang="or">${chapter.odia}</p>
+  return hero(subject.title,'ଦଶମ ଶ୍ରେଣୀ · ଅଧ୍ୟାୟ '+number(chapter.ci+1),chapter.odia,subject.icon) +
+    `<a class="crumb" href="#subject/${subject.id}">${subject.odia}ର ସମସ୍ତ ଅଧ୍ୟାୟ</a><section class="section"><h2>${chapter.title}</h2><p class="subtle od" lang="or">${chapter.odia}</p>
     <div class="tabs">${Object.entries(tabs).map(([id,name])=>`<a class="chip" href="${href(chapter,id)}" ${id===tab?'aria-current="page"':''}>${name}</a>`).join('')}</div>
-    ${body[tab]()}<div class="actions section"><button class="action" data-bookmark="${chapter.id}">${state.saved.includes(chapter.id)?'♥ Saved':'♡ Save chapter'}</button>${book(subject,chapter.page)}</div></section>`;
+    ${body[tab]()}<div class="actions section"><button class="action" data-bookmark="${chapter.id}">${state.saved.includes(chapter.id)?'♥ ସଞ୍ଚିତ':'♡ ଅଧ୍ୟାୟ ସଞ୍ଚୟ କରନ୍ତୁ'}</button>${book(subject,chapter.page)}</div></section>`;
 }
 function questionOptions(chapter) {
   const sameSubject = subjects[chapter.si].chapters;
@@ -112,20 +119,20 @@ function quizView(id, items) {
   const finished = state.scores[id];
   return `<section class="stack">${items.map(chapter=>`<article class="panel"><div class="eyebrow">${subjects[chapter.si].title}</div><h3>${chapter.question}</h3><div class="quiz-options">
     ${questionOptions(chapter).map(option=>`<button data-answer="${option.index}" data-quiz="${id}" data-chapter="${chapter.id}" aria-pressed="${answers[chapter.id]===option.index}" ${finished?'disabled':''}>${option.text}</button>`).join('')}</div>
-    ${finished?`<p><strong>${answers[chapter.id]===0?'Correct':'Review'}.</strong> ${chapter.answer}</p>`:''}</article>`).join('')}
-    ${finished?`<p class="panel">Score <strong>${finished.correct}/${items.length}</strong> · ${finished.coins} coins earned</p>`:
-    `<div><button class="primary" data-submit="${id}" ${items.some(chapter=>answers[chapter.id]===undefined)?'disabled':''}>Finish quiz</button></div>`}</section>`;
+    ${finished?`<p><strong>${answers[chapter.id]===0?'ଠିକ୍':'ପୁଣି ପଢ଼ନ୍ତୁ'}.</strong> ${chapter.answer}</p>`:''}</article>`).join('')}
+    ${finished?`<p class="panel">ପ୍ରାପ୍ତାଙ୍କ <strong>${number(finished.correct)}/${number(items.length)}</strong> · ${number(finished.coins)} ମୁଦ୍ରା ମିଳିଲା</p>`:
+    `<div><button class="primary" data-submit="${id}" ${items.some(chapter=>answers[chapter.id]===undefined)?'disabled':''}>ପ୍ରଶ୍ନୋତ୍ତର ସମାପ୍ତ କରନ୍ତୁ</button></div>`}</section>`;
 }
 function petView() {
-  const hunger = state.fedAt && Date.now()-state.fedAt < 4*60*60_000 ? 'Fed' : 'Hungry';
-  const flowers = Object.entries(state.flowers).map(([colour,count])=>`${colours[colour]} × ${count}`).join(' · ');
-  return hero('Momo’s pet shop','Your capybara','Earn quiz coins and spend them on food and outfits.','♧')+
-    `<div class="actions section"><span class="pill">Status · ${hunger}</span><span class="pill">Bond · ${state.bond}</span><span class="pill">Flowers · ${flowers || '0'}</span></div>
-    <section class="section grid">${catalog.map(item=>`<article class="tile"><i>${item.art}</i><h3>${item.name}</h3><button class="action" data-shop="${item.id}">${item.food?'Buy & feed · '+item.price+' coins':state.owned.includes(item.id)?(state.outfit===item.id?'Take off':'Equip'):'Buy · '+item.price+' coins'}</button></article>`).join('')}</section>`;
+  const hunger = state.fedAt && Date.now()-state.fedAt < 4*60*60_000 ? 'ପେଟ ଭରା' : 'ଭୋକିଲା';
+  const flowers = Object.entries(state.flowers).map(([colour,count])=>`${colours[colour]} × ${number(count)}`).join(' · ');
+  return hero('Momo’s pet shop','ଆପଣଙ୍କ କ୍ୟାପିବାରା','ପ୍ରଶ୍ନୋତ୍ତରରୁ ମୁଦ୍ରା ପାଆନ୍ତୁ। ସେହି ମୁଦ୍ରାରେ ଖାଦ୍ୟ ଓ ସାଜସଜ୍ଜା କିଣନ୍ତୁ।','♧')+
+    `<div class="actions section"><span class="pill">ଅବସ୍ଥା · ${hunger}</span><span class="pill">ସ୍ନେହ · ${number(state.bond)}</span><span class="pill">ଫୁଲ · ${flowers || '୦'}</span></div>
+    <section class="section grid">${catalog.map(item=>`<article class="tile"><i>${item.art}</i><h3>${item.name}</h3><button class="action" data-shop="${item.id}">${item.food?'କିଣି ଖୁଆନ୍ତୁ · '+number(item.price)+' ମୁଦ୍ରା':state.owned.includes(item.id)?(state.outfit===item.id?'ଖୋଲନ୍ତୁ':'ପିନ୍ଧାନ୍ତୁ'):'କିଣନ୍ତୁ · '+number(item.price)+' ମୁଦ୍ରା'}</button></article>`).join('')}</section>`;
 }
 function settingsView() {
-  return hero('Profile & settings','Your progress','Progress is saved in this browser.','⚙')+
-    `<section class="section panel"><form id="profile"><label>Display name <input name="name" maxlength="40" value="${escapeHtml(state.name)}"></label> <button class="primary">Save</button></form><p>Completed quizzes · ${Object.keys(state.scores).length}</p><p>Saved chapters · ${state.saved.length}</p></section>`;
+  return hero('Profile & settings','ଆପଣଙ୍କ ପ୍ରଗତି','ପ୍ରଗତି ଏହି ବ୍ରାଉଜର୍‌ରେ ସଞ୍ଚୟ ହୁଏ।','⚙')+
+    `<section class="section panel"><form id="profile"><label>ଆପଣଙ୍କ ନାମ <input name="name" maxlength="40" value="${escapeHtml(state.name)}"></label> <button class="primary">ସଞ୍ଚୟ କରନ୍ତୁ</button></form><p>ସମାପ୍ତ ପ୍ରଶ୍ନୋତ୍ତର · ${number(Object.keys(state.scores).length)}</p><p>ସଞ୍ଚିତ ଅଧ୍ୟାୟ · ${number(state.saved.length)}</p></section>`;
 }
 function render() {
   const [page,id,tab] = (location.hash.slice(1)||'home').split('/');
@@ -142,11 +149,11 @@ function render() {
     const date = today();
     const quizId = 'daily-'+date;
     if (!state.scores[quizId]) {state.pending=quizId;save();}
-    view.innerHTML=hero('Daily quiz','Five subjects',date,'✧')+`<div class="section">${quizView(quizId,dailyChapters(date))}</div>`;
+    view.innerHTML=hero('Daily quiz', 'ପାଞ୍ଚଟି ବିଷୟ',number(date),'✧')+`<div class="section">${quizView(quizId,dailyChapters(date))}</div>`;
   } else if (page==='saved') {
     const saved = state.saved.map(byId).filter(Boolean);
-    view.innerHTML=hero('Saved chapters','Bookmarks','Return to any saved lesson.','♡')+
-      `<section class="section">${saved.length?chapterRows(saved):'<p class="panel">Save a chapter from its lesson page to see it here.</p>'}</section>`;
+    view.innerHTML=hero('Saved chapters','ଚିହ୍ନିତ ପାଠ','ସଞ୍ଚିତ ଅଧ୍ୟାୟ ପୁଣି ଖୋଲନ୍ତୁ।','♡')+
+      `<section class="section">${saved.length?chapterRows(saved):'<p class="panel">ଏଠାରେ ଦେଖିବା ପାଇଁ ପାଠ ପୃଷ୍ଠାରୁ ଅଧ୍ୟାୟ ସଞ୍ଚୟ କରନ୍ତୁ।</p>'}</section>`;
   } else if (page==='pet') view.innerHTML=petView();
   else if (page==='settings') view.innerHTML=settingsView();
   else view.innerHTML=library(page!=='library');
@@ -162,9 +169,9 @@ function buy(id) {
   if (!item) return;
   if (!item.food&&state.owned.includes(id)) state.outfit=state.outfit===id?'':id;
   else {
-    if (state.coins<item.price) {toast('Earn more coins by finishing a quiz.');return;}
+    if (state.coins<item.price) {toast('ଅଧିକ ମୁଦ୍ରା ପାଇଁ ପ୍ରଶ୍ନୋତ୍ତର ସମାପ୍ତ କରନ୍ତୁ।');return;}
     state.coins-=item.price;
-    if (item.food) {state.fedAt=Date.now();state.bond+=1;toast('Momo enjoyed the snack!');}
+    if (item.food) {state.fedAt=Date.now();state.bond+=1;toast('ମୋମୋ ଖୁସିରେ ଖାଇଲା!');}
     else {state.owned.push(id);state.outfit=id;}
   }
   save();
@@ -195,19 +202,19 @@ view.addEventListener('click',event=>{
     state.scores[submit]={correct,coins:reward};
     state.coins+=reward;
     if (state.pending===submit) state.pending='';
-    save();render();toast('Quiz complete · +'+reward+' coins');
+    save();render();toast('ପ୍ରଶ୍ନୋତ୍ତର ସମାପ୍ତ · +'+number(reward)+' ମୁଦ୍ରା');
   }
 });
 view.addEventListener('submit',event=>{
   if (event.target.id!=='profile') return;
   event.preventDefault();
   state.name=String(new FormData(event.target).get('name')).trim().slice(0,40);
-  save();toast('Profile saved');
+  save();toast('ପରିଚୟ ସଞ୍ଚିତ ହେଲା');
 });
 function matches(query) {
-  const ignored = new Set(['what','explain','how','find','show','is','the','me','a','about','chapter','help']);
-  const words = query.toLowerCase().split(/[\s?.,!]+/).filter(word=>word.length>1&&!ignored.has(word));
-  const score = text => words.reduce((n,word)=>n+Number(text.toLowerCase().includes(word)),0);
+  const ignored = new Set(['what','explain','how','find','show','is','the','me','a','about','chapter','help','କଣ','କ’ଣ','ଅଧ୍ୟାୟ','ବିଷୟରେ','ବୁଝାନ୍ତୁ','ଖୋଜନ୍ତୁ']);
+  const words = query.normalize().toLowerCase().split(/[\s?.,!।]+/).filter(word=>word.length>1&&!ignored.has(word));
+  const score = text => words.reduce((n,word)=>n+Number(text.normalize().toLowerCase().includes(word)),0);
   return chapters.map(chapter=>({chapter,rank:3*score(chapter.title+' '+chapter.odia)+
     score(subjects[chapter.si].title+' '+subjects[chapter.si].odia+' '+chapter.idea+' '+chapter.question)}))
     .filter(item=>item.rank>0).sort((a,b)=>b.rank-a.rank).slice(0,7).map(item=>item.chapter);
@@ -217,7 +224,7 @@ const results = document.querySelector('#search-results');
 search.addEventListener('input',()=>{
   results.hidden=!search.value.trim();
   const found=matches(search.value);
-  results.innerHTML=found.length?chapterRows(found):'<p>No matching chapter.</p>';
+  results.innerHTML=found.length?chapterRows(found):'<p>ମେଳ ଖାଉଥିବା ଅଧ୍ୟାୟ ମିଳିଲା ନାହିଁ।</p>';
 });
 const chat = document.querySelector('#chat');
 const launch = document.querySelector('#chat-launch');
@@ -228,7 +235,7 @@ function toggleChat(open) {
   if (!open) {launch.focus();return;}
   const pending=state.pending;
   const url=pending.startsWith('daily-')?'#daily':byId(pending)?href(byId(pending),'quiz'):'';
-  log.innerHTML=url?`<p>You have an unfinished quiz. <a href="${url}">Resume quiz</a></p>`:'<p>Ask me to find a chapter or explain one of its core ideas.</p>';
+  log.innerHTML=url?`<p>ଗୋଟିଏ ପ୍ରଶ୍ନୋତ୍ତର ଅସମ୍ପୂର୍ଣ୍ଣ ଅଛି। <a href="${url}">ପ୍ରଶ୍ନୋତ୍ତର ଜାରି ରଖନ୍ତୁ</a></p>`:'<p>ଏକ ଅଧ୍ୟାୟ ଖୋଜିବାକୁ ବା ତାହାର ମୂଳ ଧାରଣା ବୁଝିବାକୁ ମୋତେ ପଚାରନ୍ତୁ।</p>';
   chat.querySelector('input').focus();
 }
 launch.onclick=()=>toggleChat(chat.hidden);
@@ -238,8 +245,8 @@ document.querySelector('#chat-form').onsubmit=event=>{
   const input=event.currentTarget.elements.message;
   const found=matches(input.value);
   const best=found[0];
-  log.insertAdjacentHTML('beforeend',`<p><strong>You</strong> ${escapeHtml(input.value)}</p>`+
-    (best?`<p><strong>${best.title}</strong><br>${best.idea} <a href="${href(best)}">Open notes</a></p>`:'<p>Try a subject or chapter title, such as Algebra, Nutrition or Circles.</p>'));
+  log.insertAdjacentHTML('beforeend',`<p><strong>ଆପଣ</strong> ${escapeHtml(input.value)}</p>`+
+    (best?`<p><strong>${best.title}</strong><br>${best.idea} <a href="${href(best)}">ଟିପ୍ପଣୀ ଖୋଲନ୍ତୁ</a></p>`:'<p>ବିଷୟ ବା ଅଧ୍ୟାୟର ନାମ ଲେଖନ୍ତୁ। ଯେପରିକି ବୀଜଗଣିତ, ପୋଷଣ ବା ବୃତ୍ତ।</p>'));
   log.scrollTop=log.scrollHeight;
   input.value='';
 };
@@ -251,7 +258,7 @@ document.querySelector('#gift').onclick=()=>{
   state.nextGift=Date.now()+30*60_000;
   save();
   if (location.hash==='#pet') render();
-  toast('Flower collected · +2 bond');
+  toast('ଫୁଲ ମିଳିଲା · ସ୍ନେହ +୨');
 };
 const menu = document.querySelector('#site-menu');
 const menuToggle = document.querySelector('#menu-toggle');
