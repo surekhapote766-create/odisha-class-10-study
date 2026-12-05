@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff6f7">
+  <title>Cherry Study • Odisha Class 10</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="site-menu">
+    <a class="brand" href="#home"><span>✿</span> Cherry Study</a>
+    <nav aria-label="Main menu">
+      <a href="#home">◫ <span>Dashboard</span></a>
+      <a href="#library">▤ <span>Subjects</span></a>
+      <a href="#daily">✧ <span>Daily quiz</span></a>
+      <a href="#saved">♡ <span>Saved chapters</span></a>
+      <a href="#pet">♧ <span>Pet shop</span></a>
+      <a href="#settings">⚙ <span>Profile & settings</span></a>
+    </nav>
+    <small>BSE Odisha · Class 10</small>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button id="menu-toggle" aria-controls="site-menu" aria-expanded="false">☰ Menu</button>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a subject or chapter" aria-label="Find a subject or chapter"></label>
+      <a class="wallet" href="#pet"><span>✦</span> <strong id="coins">0</strong> coins</a>
+    </header>
+    <div id="search-results" hidden></div>
+    <div id="view" aria-live="polite"></div>
+  </main>
+  <section id="companion" aria-label="Capybara companion">
+    <button class="chat-launch" id="chat-launch" aria-expanded="false" aria-controls="chat">Ask Momo</button>
+    <button class="gift" id="gift" hidden></button>
+    <a href="#pet" aria-label="Visit Momo’s pet shop" class="capy"><span class="ear"></span><span class="body"></span><span class="head"><i></i></span><span class="outfit" id="outfit"></span></a>
+  </section>
+  <section class="chat" id="chat" aria-label="Study help" hidden>
+    <div class="chat-head"><strong>Momo’s study help</strong><button id="close-chat" aria-label="Close chat">×</button></div>
+    <div id="chat-log" aria-live="polite"></div>
+    <form id="chat-form"><input name="message" required placeholder="Ask about a chapter…" aria-label="Message to Momo"><button class="primary">Ask</button></form>
+  </section>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
