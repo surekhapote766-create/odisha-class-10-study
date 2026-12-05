@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="content.js"></script>
   <script defer src="odia.js"></script>
+  <script defer src="deep-notes.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="momo-ai.js"></script>
 </head>
 <body>
   <aside class="sidebar" id="site-menu">
@@ -39,8 +41,12 @@
   </section>
   <section class="chat" id="chat" aria-label="ପଢ଼ାରେ ସାହାଯ୍ୟ" hidden>
     <div class="chat-head"><strong>ମୋମୋର ପଢ଼ା ସହାୟତା</strong><button id="close-chat" aria-label="କଥାବାର୍ତ୍ତା ବନ୍ଦ କରନ୍ତୁ">×</button></div>
+    <p id="chat-resume" hidden></p>
+    <p class="chat-info">ଯେକୌଣସି ବିଷୟରେ ପଚାରନ୍ତୁ। ଏଆଇ ପାଇଁ Puter ଖାତା ଦରକାର। ପ୍ରଶ୍ନ ଓ ସାମ୍ପ୍ରତିକ କଥାବାର୍ତ୍ତା Puterକୁ ପଠାଯାଏ ଏବଂ ଖାତାର ବ୍ୟବହାର ସୀମା ବା ଶୁଳ୍କ ଲାଗୁ ହୋଇପାରେ।</p>
+    <button class="action" id="connect-ai">ଏଆଇ ସହ ଯୋଡ଼ନ୍ତୁ</button>
     <div id="chat-log" aria-live="polite"></div>
-    <form id="chat-form"><input name="message" required placeholder="ଏକ ଅଧ୍ୟାୟ ବିଷୟରେ ପଚାରନ୍ତୁ…" aria-label="ମୋମୋକୁ ବାର୍ତ୍ତା"><button class="primary">ପଚାରନ୍ତୁ</button></form>
+    <form id="chat-form"><input name="message" required maxlength="1500" placeholder="ମୋମୋକୁ ପଚାରନ୍ତୁ…" aria-label="ମୋମୋକୁ ବାର୍ତ୍ତା"><button class="primary">ପଚାରନ୍ତୁ</button></form>
+    <button class="action" id="clear-chat">କଥାବାର୍ତ୍ତା ସଫା କରନ୍ତୁ</button>
   </section>
   <div id="toast" role="status" hidden></div>
 </body>

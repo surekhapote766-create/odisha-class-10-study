@@ -89,6 +89,8 @@ function chapterView(chapter, tab) {
       <section><h3>ବିସ୍ତୃତ ବ୍ୟାଖ୍ୟା</h3><p>${chapter.detail}</p></section>
       <section><h3>ଉଦାହରଣ</h3><p>${chapter.example}</p></section>
       <section><h3>ମନେ ରଖନ୍ତୁ</h3><p>${chapter.caution}</p></section>
+      ${chapter.deep.map(([label, text])=>`<section><h3>${label}</h3><p>${text}</p></section>`).join('')}
+      <section><h3>ନିଜେ ଯାଞ୍ଚ କରନ୍ତୁ</h3><p>${chapter.question}</p><details><summary>ସମାଧାନ ଦେଖନ୍ତୁ</summary><p>${chapter.answer}</p></details></section>
     </article>`,
     qa: () => `<article class="panel"><h2>Worked practice</h2><p>${chapter.question}</p><details><summary>ସମାଧାନ ଦେଖନ୍ତୁ</summary><p>${chapter.answer}</p></details><p class="subtle">ଏହା ଅତିରିକ୍ତ ଅଭ୍ୟାସ ପ୍ରଶ୍ନ। ଛାପା ଅଭ୍ୟାସ ପାଇଁ ପାଠ୍ୟପୁସ୍ତକ ଖୋଲନ୍ତୁ।</p></article>`,
     cards: () => {
@@ -235,7 +237,9 @@ function toggleChat(open) {
   if (!open) {launch.focus();return;}
   const pending=state.pending;
   const url=pending.startsWith('daily-')?'#daily':byId(pending)?href(byId(pending),'quiz'):'';
-  log.innerHTML=url?`<p>ଗୋଟିଏ ପ୍ରଶ୍ନୋତ୍ତର ଅସମ୍ପୂର୍ଣ୍ଣ ଅଛି। <a href="${url}">ପ୍ରଶ୍ନୋତ୍ତର ଜାରି ରଖନ୍ତୁ</a></p>`:'<p>ଏକ ଅଧ୍ୟାୟ ଖୋଜିବାକୁ ବା ତାହାର ମୂଳ ଧାରଣା ବୁଝିବାକୁ ମୋତେ ପଚାରନ୍ତୁ।</p>';
+  const resume = document.querySelector('#chat-resume');
+  resume.hidden = !url;
+  resume.innerHTML = url?`<a href="${url}">ଅସମ୍ପୂର୍ଣ୍ଣ ପ୍ରଶ୍ନୋତ୍ତର ଜାରି ରଖନ୍ତୁ</a>`:'';
   chat.querySelector('input').focus();
 }
 launch.onclick=()=>toggleChat(chat.hidden);

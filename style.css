@@ -79,6 +79,12 @@ input{min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px}
 .chat form input{flex:1}
 #chat-log{max-height:260px;overflow:auto;margin:8px 0;display:grid;gap:8px}
 #chat-log p{padding:7px 10px;background:var(--pink);border-radius:12px}
+#chat-log strong,#chat-log span{display:block}
+#chat-log span{white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-info,#chat-resume{font-size:.85rem;margin:6px 0;color:var(--muted)}
+#chat-resume a{text-decoration:underline;color:var(--cherry)}
+#clear-chat{font-size:.85rem;margin-top:6px}
+.chat{max-height:calc(100dvh - 181px);overflow:auto}
 #chat-log a{text-decoration:underline;color:var(--cherry)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:24px;padding:9px 18px;z-index:7;max-width:70vw}
 @media(max-width:790px){
